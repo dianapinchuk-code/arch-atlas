@@ -7,6 +7,7 @@ export interface StageSubItem {
   colorHex: string;
   shape: Material['shape'];
   linkedCategory: MaterialCategory;
+    imageUrl?: string;
   composition: CompositionItem[];
 }
 
@@ -31,6 +32,7 @@ export interface ConstructionStage {
     | 'pipes'
     | 'plaster'
     | 'paint';
+      imageUrl?: string;
   groups: StageCategoryGroup[];
 }
 
@@ -73,6 +75,7 @@ export const CONSTRUCTION_STAGES: ConstructionStage[] = [
             id: 'sand',
             name: 'Пісок (річковий, кар’єрний)',
             usage: 'Вирівнювальна та дренажна подушка під фундамент і стяжки',
+            imageUrl: 'sand.jpg',
             colorHex: '#d6be8a',
             shape: 'slab',
             linkedCategory: 'stone',

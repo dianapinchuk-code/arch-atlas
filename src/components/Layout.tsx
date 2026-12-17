@@ -51,7 +51,7 @@ export function Layout() {
               Матеріали
             </NavLink>
             <NavLink to="/companies" className={navLinkClass}>
-              Компанії{compareCount > 0 ? ` (${compareCount})` : ''}
+              Порівняння{compareCount > 0 ? ` (${compareCount})` : ''}
             </NavLink>
             <NavLink to="/info" className={navLinkClass}>
               Інформація

@@ -9,6 +9,7 @@ import {
   Grid2x2,
   Home,
   Layers,
+  MapPin,
   Mountain,
   PaintBucket,
   RefreshCw,
@@ -16,6 +17,7 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
+import { BuildingImage } from '../components/BuildingImage';
 import { Material3DViewer } from '../components/Material3DViewer';
 import { MaterialCard } from '../components/MaterialCard';
 import { MaterialInspector } from '../components/MaterialInspector';
@@ -96,7 +98,6 @@ export function MaterialsPage() {
     [activeStageId],
   );
 
-  // Пошук категорій та підкатегорій усередині відкритого вікна етапу
   const filteredGroups = useMemo(() => {
     if (!activeStage) return [];
     const q = modalSearch.trim().toLowerCase();
@@ -135,7 +136,6 @@ export function MaterialsPage() {
     [activeGroup, selectedSubItemId],
   );
 
-  // Зв'язок підкатегорії з базовим матеріалом із MockAPI та 3D-моделлю
   const matchedApiMaterial = useMemo(() => {
     if (!activeSubItem) return null;
     return (
@@ -261,6 +261,13 @@ export function MaterialsPage() {
   };
 
   const hasActiveFilters = Boolean(effectiveSearch.trim()) || category !== 'all';
+  const fallbackBuilding = matchedApiMaterial?.buildingExamples[0] ?? null;
+  const modalImageSrc = activeSubItem?.imageUrl ?? fallbackBuilding?.imageUrl ?? '';
+  const modalImageAlt = activeSubItem?.imageUrl
+    ? activeSubItem.name
+    : fallbackBuilding
+      ? `${fallbackBuilding.title}, ${fallbackBuilding.location}`
+      : activeSubItem?.name ?? 'Фото матеріалу';
 
   const catalogBlock = (
     <section aria-label="Каталог матеріалів" className="space-y-4">
@@ -359,7 +366,6 @@ export function MaterialsPage() {
 
   return (
     <div className="space-y-8">
-      {/* 1. Заголовок і загальний пошук */}
       <section aria-label="Пошук матеріалів" className="space-y-3">
         <div>
           <h1 id="stages-heading" className="text-xl font-bold text-ink sm:text-2xl">
@@ -437,7 +443,6 @@ export function MaterialsPage() {
 
       {hasActiveFilters && catalogBlock}
 
-      {/* 2. Сітка з 9 етапів будівництва */}
       <section aria-labelledby="stages-heading">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {CONSTRUCTION_STAGES.map((stage) => {
@@ -453,8 +458,12 @@ export function MaterialsPage() {
                     : 'border-[#8c7762] bg-[#e9e3d1] hover:bg-[#e1d9c4]'
                 }`}
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center">
-                  <StageIcon type={stage.icon} />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg">
+                  {stage.imageUrl ? (
+                    <img src={stage.imageUrl} alt="" className="h-full w-full object-cover" />
+                  ) : (
+                    <StageIcon type={stage.icon} />
+                  )}
                 </div>
                 <div className="min-w-0 flex-1">
                   <span className="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
@@ -474,7 +483,6 @@ export function MaterialsPage() {
         <div className="border-t border-[#8c7762]/50 pt-8">{catalogBlock}</div>
       )}
 
-      {/* 3. Модальне вікно етапу: Пошук + Категорії + Підкатегорії + 3D */}
       {activeStage && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-3 backdrop-blur-sm sm:p-6"
@@ -487,7 +495,6 @@ export function MaterialsPage() {
             onClick={(e) => e.stopPropagation()}
             className="animate-modal-enter relative max-h-[92vh] w-full max-w-6xl overflow-y-auto rounded-3xl border-2 border-[#8c7762] bg-sand-bg p-5 shadow-2xl sm:p-8"
           >
-            {/* Шапка вікна */}
             <div className="flex items-start justify-between gap-4 border-b border-[#8c7762]/50 pb-4">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-terracotta">
@@ -511,7 +518,6 @@ export function MaterialsPage() {
               </button>
             </div>
 
-            {/* Пошук усередині вікна етапу */}
             <div className="mt-4">
               <label htmlFor="modal-stage-search" className="sr-only">
                 Пошук категорій та матеріалів у межах етапу
@@ -551,7 +557,6 @@ export function MaterialsPage() {
               </div>
             ) : (
               <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
-                {/* Ліва частина: Категорії та їх підкатегорії */}
                 <div className="space-y-5 lg:col-span-5">
                   <div>
                     <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-ink-muted">
@@ -599,25 +604,35 @@ export function MaterialsPage() {
                               type="button"
                               onClick={() => setSelectedSubItemId(item.id)}
                               aria-pressed={isItemActive}
-                              className={`w-full rounded-xl border p-3.5 text-left transition ${
+                              className={`w-full rounded-xl border p-3 text-left transition ${
                                 isItemActive
                                   ? 'border-ink bg-sand-card shadow-sm ring-1 ring-ink'
                                   : 'border-sand-border bg-sand-card/60 hover:border-ink'
                               }`}
                             >
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="text-sm font-bold text-ink">
-                                  {item.name}
-                                </span>
-                                <span
-                                  className="h-4 w-4 shrink-0 rounded-full border border-sand-border"
-                                  style={{ backgroundColor: item.colorHex }}
-                                  aria-hidden="true"
-                                />
+                              <div className="flex items-center gap-3">
+                                {item.imageUrl ? (
+                                  <img
+                                    src={item.imageUrl}
+                                    alt=""
+                                    className="h-10 w-10 shrink-0 rounded-lg border border-sand-border object-cover"
+                                  />
+                                ) : (
+                                  <span
+                                    className="h-5 w-5 shrink-0 rounded-full border border-sand-border"
+                                    style={{ backgroundColor: item.colorHex }}
+                                    aria-hidden="true"
+                                  />
+                                )}
+                                <div className="min-w-0 flex-1">
+                                  <span className="block text-sm font-bold text-ink">
+                                    {item.name}
+                                  </span>
+                                  <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
+                                    {item.usage}
+                                  </p>
+                                </div>
                               </div>
-                              <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                                {item.usage}
-                              </p>
                             </button>
                           );
                         })}
@@ -626,7 +641,6 @@ export function MaterialsPage() {
                   )}
                 </div>
 
-                {/* Права частина: 3D-огляд + Склад + Перехід на повну сторінку */}
                 <div className="lg:col-span-7">
                   {modal3DMaterial && activeSubItem && (
                     <div className="rounded-3xl border border-[#8c7762]/60 bg-sand-card/50 p-4 sm:p-6">
@@ -677,6 +691,30 @@ export function MaterialsPage() {
                       </p>
 
                       <Material3DViewer material={modal3DMaterial} />
+
+                      {/* Картинка матеріалу (твоя або приклад споруди) */}
+                      {modalImageSrc && (
+                        <div className="mt-5 overflow-hidden rounded-2xl border border-sand-border bg-sand-card">
+                          <BuildingImage
+                            src={modalImageSrc}
+                            alt={modalImageAlt}
+                            className="h-44 w-full object-cover"
+                          />
+                          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-xs">
+                            <span className="font-semibold text-ink">
+                              {activeSubItem.imageUrl
+                                ? `Фото матеріалу: ${activeSubItem.name}`
+                                : `Приклад у споруді: ${fallbackBuilding?.title ?? ''}`}
+                            </span>
+                            {!activeSubItem.imageUrl && fallbackBuilding && (
+                              <span className="inline-flex items-center gap-1 text-ink-muted">
+                                <MapPin className="h-3 w-3" aria-hidden="true" />
+                                {fallbackBuilding.location}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      )}
 
                       <MaterialInspector defaultTab="composition">
                         <MaterialInspector.Tabs>
