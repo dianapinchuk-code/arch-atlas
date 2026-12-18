@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { CATEGORY_LABELS } from '../data/seedMaterials';
 import type { Material } from '../types/material';
+import { BuildingImage } from './BuildingImage';
 
 interface MaterialCardProps {
   material: Material;
@@ -42,10 +43,9 @@ export const MaterialCard = memo(function MaterialCard({
 
       {previewImage && (
         <div className="mt-3 h-32 w-full overflow-hidden rounded-xl border border-sand-border bg-sand-bg">
-          <img
+          <BuildingImage
             src={previewImage}
             alt={`Приклад споруди з матеріалу ${material.name}`}
-            loading="lazy"
             className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
           />
         </div>

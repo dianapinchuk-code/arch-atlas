@@ -103,7 +103,7 @@ export const SEED_MATERIALS: CreateMaterialDto[] = [
         year: 'XIV ст.',
         subtypeUsed: 'Повнотіла керамічна цегла ручного формування',
         imageUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/%D0%92%D0%B5%D0%B6%D0%B0_%D0%BB%D1%83%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B7%D0%B0%D0%BC%D0%BA%D1%83.jpg/800px-%D0%92%D0%B5%D0%B6%D0%B0_%D0%BB%D1%83%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B7%D0%B0%D0%BC%D0%BA%D1%83.jpg',
+          'https://upload.wikimedia.org/wikipedia/commons/2/22/Lutsk_castle_tower.jpg',
         fact: 'В’їзна вежа висотою 28 м викладена на вапняному розчині з товстостінної цегли, яка витримала майже 700 років волинського клімату.',
       },
       {
@@ -113,7 +113,7 @@ export const SEED_MATERIALS: CreateMaterialDto[] = [
         year: '1930',
         subtypeUsed: 'Емальована та облицювальна цегла (3,8 млн штук)',
         imageUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/The_Chrysler_Building.jpg/800px-The_Chrysler_Building.jpg',
+          'https://upload.wikimedia.org/wikipedia/commons/e/e8/Chrysler_Building.jpg',
         fact: 'Попри сталевий каркас, фасад ар-деко сформовано з білої та сірої глазурованої цегли, викладеної вручну.',
       },
     ],
@@ -202,7 +202,7 @@ export const SEED_MATERIALS: CreateMaterialDto[] = [
         year: '1928',
         subtypeUsed: 'Монолітний залізобетон (система «плаваючих» рам)',
         imageUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D0%B4%D0%B5%D1%80%D0%B6%D0%BF%D1%80%D0%BE%D0%BC%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%96%2C_%D0%A5%D0%B0%D1%80%D0%BA%D1%96%D0%B2_DJI_0068.jpg/800px-%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D0%B4%D0%B5%D1%80%D0%B6%D0%BF%D1%80%D0%BE%D0%BC%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%96%2C_%D0%A5%D0%B0%D1%80%D0%BA%D1%96%D0%B2_DJI_0068.jpg',
+          'https://upload.wikimedia.org/wikipedia/commons/b/b9/%D0%94%D0%B5%D1%80%D0%B6%D0%BF%D1%80%D0%BE%D0%BC%2C_%D0%A5%D0%B0%D1%80%D0%BA%D1%96%D0%B2%2C_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0.jpg',
         fact: 'Перший залізобетонний хмарочос такого масштабу в Європі, збудований без жодного будівельного крана — бетон заливали вручну в опалубку.',
       },
       {
@@ -212,7 +212,7 @@ export const SEED_MATERIALS: CreateMaterialDto[] = [
         year: '1931',
         subtypeUsed: 'Оштукатурений залізобетонний каркас (пілони)',
         imageUrl:
-          'https://upload.wikimedia.org/wikipedia/en/thumb/3/3c/VillaSavoye.jpg/800px-VillaSavoye.jpg',
+          'https://upload.wikimedia.org/wikipedia/commons/a/a7/Villa_Savoye32.JPG_-_Flickr_-_scarletgreen.jpg',
         fact: 'Маніфест Ле Корбюзьє: тонкі бетонні колони дозволили підняти будинок над землею й зробити вільне планування.',
       },
     ],
@@ -301,7 +301,7 @@ export const SEED_MATERIALS: CreateMaterialDto[] = [
         year: 'XV–XVII ст.',
         subtypeUsed: 'Дубові та соснові бруси зрубу без жодного цвяха',
         imageUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Drohobych_-_church.jpg/800px-Drohobych_-_church.jpg',
+          'https://upload.wikimedia.org/wikipedia/commons/2/2c/Drohobych_-_church.jpg',
         fact: 'Об’єкт Світової спадщини ЮНЕСКО. Зрубні замки тримають усю конструкцію бань виключно завдяки точній теслярській підгонці.',
       },
       {
@@ -311,7 +311,7 @@ export const SEED_MATERIALS: CreateMaterialDto[] = [
         year: 'бл. 1180',
         subtypeUsed: 'Скандинавська смолиста сосна (каркасно-стовпова)',
         imageUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Borgund_Stave_Church_in_L%C3%A6rdalen%2C_2013_June.jpg/800px-Borgund_Stave_Church_in_L%C3%A6rdalen%2C_2013_June.jpg',
+          'https://upload.wikimedia.org/wikipedia/commons/6/66/Borgund_Stavkirke.jpg',
         fact: 'Масивні вертикальні стовпи (staves) оброблені сосновим дьогтем збереглися у суворому кліматі понад 800 років.',
       },
     ],
@@ -393,7 +393,7 @@ export const SEED_MATERIALS: CreateMaterialDto[] = [
         year: 'XIV–XVII ст.',
         subtypeUsed: 'Подільський вапняк із каньйону річки Смотрич',
         imageUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Kamianets-Podilskyi-2007.jpg/800px-Kamianets-Podilskyi-2007.jpg',
+          'https://upload.wikimedia.org/wikipedia/commons/f/f0/Kamyanets-Podilskyi_Castle.jpg',
         fact: 'Мури та вежі зведені безпосередньо на вапняковій скелі з каменю, добутого тут же, що створює єдиний моноліт із ландшафтом.',
       },
       {
@@ -403,7 +403,7 @@ export const SEED_MATERIALS: CreateMaterialDto[] = [
         year: '1902',
         subtypeUsed: 'Індіанський вапняк та теракота поверх сталевого каркаса',
         imageUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Flatiron_Building_%2822680450934%29.jpg/800px-Flatiron_Building_%2822680450934%29.jpg',
+          'https://upload.wikimedia.org/wikipedia/commons/e/ee/Flatiron_building.jpg',
         fact: 'Нижні поверхи облицьовано рустованим вапняком для візуальної ваги, а верхні — легшою глазурованою керамікою.',
       },
     ],
@@ -482,7 +482,7 @@ export const SEED_MATERIALS: CreateMaterialDto[] = [
         year: '1989',
         subtypeUsed: 'Спеціально знебарвлене ламіноване скло «Діамант» (673 панелі)',
         imageUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Louvre_Pyramid_%28Unsplash%29.jpg/800px-Louvre_Pyramid_%28Unsplash%29.jpg',
+          'https://upload.wikimedia.org/wikipedia/commons/c/c1/Louvre_Pyramid_%28Unsplash%29.jpg',
         fact: 'Архітектор Й. М. Пей замовив унікальне скло без зеленого відтінку заліза, щоб крізь піраміду було чітко видно історичний фасад Лувру.',
       },
     ],
