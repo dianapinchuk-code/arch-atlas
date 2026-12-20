@@ -42,13 +42,11 @@ export const MaterialCard = memo(function MaterialCard({
       </div>
 
       {previewImage && (
-        <div className="mt-3 h-32 w-full overflow-hidden rounded-xl border border-sand-border bg-sand-bg">
-          <BuildingImage
-            src={previewImage}
-            alt={`Приклад споруди з матеріалу ${material.name}`}
-            className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-          />
-        </div>
+        <BuildingImage
+          src={previewImage}
+          alt={`Приклад споруди з матеріалу ${material.name}`}
+          className="mt-3 h-32 w-full rounded-xl border border-sand-border bg-sand-bg object-cover transition duration-300 group-hover:scale-[1.02]"
+        />
       )}
 
       <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-ink-muted">
