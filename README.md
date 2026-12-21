@@ -22,10 +22,10 @@
 - **Google Lighthouse (Vercel Production, `/materials`):** **Accessibility — 100 / 100**, **CLS — 0**, **Performance — 89**.
   - Усі поля форми зв’язані з `<label>`, а повідомлення про помилки прив’язані через `aria-invalid` та `aria-describedby`.
   - 3D-сцена має `role="img"`, описовий `aria-label` та доступні кнопки керування з клавіатури.
-
-
-
+  
+<img width="1355" height="737" alt="image (6)" src="https://github.com/user-attachments/assets/103cc3f0-afff-4669-a88a-53d4ede5204e" />
 ---
+<img width="1263" height="691" alt="image" src="https://github.com/user-attachments/assets/e33b5db2-44b4-4439-bd5c-f63c1f217d6d" />
 
 ## Вимірювання мемоізації в React Profiler (Рівень A)
 Сценарій тестування: зміна стану на сторінці `/materials` (введення пошукового запиту / взаємодія, коли незмінні дочірні компоненти `StagesGrid`, `MaterialsSearchBar`, `MaterialCard`, `Material3DViewer`, `CompositionList` не повинні перерендерюватися).
@@ -34,9 +34,11 @@
 - **Після мемоізації (`React.memo` + `useMemo` + `useCallback`):** для незмінених дочірніх компонентів Profiler фіксує **`Did not render (Memo)`**, час коміту зменшився до **`ВКАЖИ_ЧАС_ПІСЛЯ мс`**.
 
 **Скріншот Profiler «До»:**
+<img width="1919" height="921" alt="image" src="https://github.com/user-attachments/assets/cd722297-c74d-4756-b577-b0a3c7d70d80" />
 
 
 **Скріншот Profiler «Після»:**
+<img width="1919" height="915" alt="image" src="https://github.com/user-attachments/assets/61ce7dc3-9cea-4831-99e7-6e6ca65cae05" />
 
 ---
 
