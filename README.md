@@ -1,16 +1,42 @@
 # ARCH·ATLAS — Інтерактивний довідник архітектурних матеріалів
 
-Вебзастосунок-довідник для вивчення будівельних матеріалів за етапами будівництва (від земляних робіт до чистового оздоблення) з інтерактивним 3D-оглядом, хімічним і матеріальним складом, різновидами та прикладами архітектурних споруд.
+- **Заявлений рівень:** **A (91-100 балів)**
+- **Опубліковано на Vercel:** https://arch-atlas-tau.vercel.app
 
-## Стек та ключові технології
-- **Ядро:** Vite, React 19, TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`)
-- **Маршрутизація:** React Router (`/` · `/materials` · `/materials/:id` · `/companies` · `/info` · `/add` · `*`)
-- **Серверний стан:** TanStack Query (`useQuery`, `useMutation`) + `AbortSignal` (скасування запитів у браузері)
-- **Клієнтський стан:** `Context + useReducer` (3D-інспектор і сповіщення) та `Zustand` із `persist` у `localStorage` (порівняння матеріалів)
-- **Форми та валідація:** керована форма пошуку/фільтрації + React Hook Form + Zod (`POST`-запит у REST API)
-- **3D-візуалізація:** Three.js (`@react-three/fiber`, `@react-three/drei`)
-- **Патерни та оптимізація:** Compound Components (`MaterialInspector`), `React.memo`, `useMemo`, `useCallback`
-- **Тести та доступність:** Vitest, React Testing Library, `vitest-axe` / axe DevTools
+---
+
+## Короткий підсумок: що зроблено
+Створено інтерактивний вебзастосунок-довідник будівельних та архітектурних матеріалів на **Vite + React 19 + строгий TypeScript**:
+
+- **Рівень E:** компонентна архітектура з типізованими пропсами, `useState` / `useEffect`, списки з `key`, керована форма пошуку та фільтрації (`src/components/materials/MaterialsSearchBar.tsx`), публікація на Vercel, дерево компонентів у Mermaid.
+- **Рівень D:** маршрутизація на `React Router` (`/`, `/materials`, `/materials/:id` з параметром, `/companies`, `/info`, `/add`, `*`), публічний REST API на `MockAPI.io` (`src/api/materialsApi.ts`), стани завантаження, помилки й порожнього результату (`MaterialsCatalog.tsx`), скасування запитів з браузера через `AbortSignal`.
+- **Рівень C:** спільний стан через `Context + useReducer` (`src/context/InspectorContext.tsx`), власний хук `useDebounce` (`src/hooks/useDebounce.ts`), форма додавання на **React Hook Form + Zod**, що надсилає `POST`-запит (`src/pages/AddMaterialPage.tsx`) з прив’язкою помилок до полів через `aria-invalid` та `aria-describedby`, перевірка доступності `axe` без порушень, діаграма потоку даних у Mermaid.
+- **Рівень B:** глобальний клієнтський стан порівняння матеріалів на **Zustand** зі збереженням у `localStorage` (`src/store/useCompareStore.ts`), обґрунтований патерн проєктування **Compound Components** (`src/components/MaterialInspector.tsx`).
+- **Рівень A:** **TanStack Query** (`useQuery`, `useMutation` у `src/hooks/useMaterials.ts`) замість власного коду запитів, мемоізація (`React.memo`, `useMemo`, `useCallback`), автотести на **Vitest + React Testing Library + `vitest-axe`** (`src/test/materials.test.tsx`), строгий TypeScript (`"strict": true`, `"noUncheckedIndexedAccess": true`).
+- **Додатково реалізовано:** каталог із 9 етапів будівництва (категорії → підкатегорії/матеріали → пошук у розділі) та інтерактивний **3D-огляд матеріалів на Three.js** (`@react-three/fiber`, `@react-three/drei`) з можливістю обертання на 360° та пошарового розбору хімічного складу.
+
+---
+
+## Перевірка доступності (`axe` та Lighthouse)
+- **Автотест `vitest-axe` (`npm test`):** **0 порушень (0 violations)** на сторінці каталогу матеріалів та на сторінці форми додавання.
+- **Google Lighthouse (Vercel Production, `/materials`):** **Accessibility — 100 / 100**, **CLS — 0**, **Performance — 89**.
+  - Усі поля форми зв’язані з `<label>`, а повідомлення про помилки прив’язані через `aria-invalid` та `aria-describedby`.
+  - 3D-сцена має `role="img"`, описовий `aria-label` та доступні кнопки керування з клавіатури.
+
+
+
+---
+
+## Вимірювання мемоізації в React Profiler (Рівень A)
+Сценарій тестування: зміна стану на сторінці `/materials` (введення пошукового запиту / взаємодія, коли незмінні дочірні компоненти `StagesGrid`, `MaterialsSearchBar`, `MaterialCard`, `Material3DViewer`, `CompositionList` не повинні перерендерюватися).
+
+- **До мемоізації (без `React.memo`):** перерендерювалися всі дочірні компоненти та картки (`ВКАЖИ_ЧАС_ДО мс`).
+- **Після мемоізації (`React.memo` + `useMemo` + `useCallback`):** для незмінених дочірніх компонентів Profiler фіксує **`Did not render (Memo)`**, час коміту зменшився до **`ВКАЖИ_ЧАС_ПІСЛЯ мс`**.
+
+**Скріншот Profiler «До»:**
+
+
+**Скріншот Profiler «Після»:**
 
 ---
 
@@ -74,10 +100,18 @@ flowchart LR
 
 ---
 
-## Локальний запуск та перевірка
+## Використання AI
+- **Інструмент:** Google Gemini.
+- **Для чого використовувався:**
+  - допоміг правильно спроєктувати структури проєкту та строгої типізації TypeScript;
+  - розбір помилок та причин винекнення.
+- **Самостійна робота:** вибір та опрацювання предметної області (9 етапів будівництва й матеріали), підбір і завантаження зображень, налаштування `MockAPI.io` та хостингу `Vercel`, перевірка в браузері (Lighthouse, React Profiler), запуск тестів і фінальне доопрацювання, написання коду.
+
+---
+
+## Локальний запуск і перевірка
 ```bash
 npm install
-# Додайте VITE_API_URL у файл .env
 npm run dev
 npm test
 npm run build

@@ -245,7 +245,8 @@ describe('Arch Atlas — тести рівня A', () => {
     );
 
     await user.click(screen.getByRole('button', { name: 'Зберегти матеріал' }));
-
+    expect(screen.getByLabelText(/назва матеріалу/i)).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText(/назва матеріалу/i)).toHaveAttribute('aria-describedby', 'name-error');
     await waitFor(() => {
       expect(mockedApi.create).toHaveBeenCalledTimes(1);
     });

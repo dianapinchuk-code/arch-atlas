@@ -158,8 +158,12 @@ export function AddMaterialPage() {
     }
   };
 
-  const inputClass =
-    'mt-1 w-full rounded-xl border border-sand-border bg-sand-bg px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none';
+  const getInputClass = (hasError: boolean) =>
+    `mt-1 w-full rounded-xl border bg-sand-bg px-3 py-2 text-sm text-ink focus:outline-none ${
+      hasError
+        ? 'border-terracotta focus:border-terracotta'
+        : 'border-sand-border focus:border-ink'
+    }`;
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -185,9 +189,16 @@ export function AddMaterialPage() {
               <label htmlFor="name" className="block text-xs font-medium text-ink">
                 Назва матеріалу *
               </label>
-              <input id="name" type="text" {...register('name')} className={inputClass} />
+              <input
+                id="name"
+                type="text"
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? 'name-error' : undefined}
+                {...register('name')}
+                className={getInputClass(Boolean(errors.name))}
+              />
               {errors.name && (
-                <p role="alert" className="mt-1 text-xs text-terracotta">
+                <p id="name-error" role="alert" className="mt-1 text-xs text-terracotta">
                   {errors.name.message}
                 </p>
               )}
@@ -197,26 +208,48 @@ export function AddMaterialPage() {
               <label htmlFor="category" className="block text-xs font-medium text-ink">
                 Категорія *
               </label>
-              <select id="category" {...register('category')} className={inputClass}>
+              <select
+                id="category"
+                aria-invalid={Boolean(errors.category)}
+                aria-describedby={errors.category ? 'category-error' : undefined}
+                {...register('category')}
+                className={getInputClass(Boolean(errors.category))}
+              >
                 {(Object.keys(CATEGORY_LABELS) as MaterialCategory[]).map((key) => (
                   <option key={key} value={key}>
                     {CATEGORY_LABELS[key]}
                   </option>
                 ))}
               </select>
+              {errors.category && (
+                <p id="category-error" role="alert" className="mt-1 text-xs text-terracotta">
+                  {errors.category.message}
+                </p>
+              )}
             </div>
 
             <div>
               <label htmlFor="shape" className="block text-xs font-medium text-ink">
                 Форма 3D-зразка *
               </label>
-              <select id="shape" {...register('shape')} className={inputClass}>
+              <select
+                id="shape"
+                aria-invalid={Boolean(errors.shape)}
+                aria-describedby={errors.shape ? 'shape-error' : undefined}
+                {...register('shape')}
+                className={getInputClass(Boolean(errors.shape))}
+              >
                 <option value="brick">Цеглина</option>
                 <option value="block">Блок</option>
                 <option value="beam">Брус</option>
                 <option value="slab">Кам’яна плита</option>
                 <option value="pane">Скляна панель</option>
               </select>
+              {errors.shape && (
+                <p id="shape-error" role="alert" className="mt-1 text-xs text-terracotta">
+                  {errors.shape.message}
+                </p>
+              )}
             </div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -227,11 +260,13 @@ export function AddMaterialPage() {
                 <input
                   id="density"
                   type="text"
+                  aria-invalid={Boolean(errors.density)}
+                  aria-describedby={errors.density ? 'density-error' : undefined}
                   {...register('density')}
-                  className={inputClass}
+                  className={getInputClass(Boolean(errors.density))}
                 />
                 {errors.density && (
-                  <p role="alert" className="mt-1 text-xs text-terracotta">
+                  <p id="density-error" role="alert" className="mt-1 text-xs text-terracotta">
                     {errors.density.message}
                   </p>
                 )}
@@ -244,9 +279,16 @@ export function AddMaterialPage() {
                 <input
                   id="colorHex"
                   type="color"
+                  aria-invalid={Boolean(errors.colorHex)}
+                  aria-describedby={errors.colorHex ? 'colorHex-error' : undefined}
                   {...register('colorHex')}
                   className="mt-1 h-[38px] w-full cursor-pointer rounded-xl border border-sand-border bg-sand-bg p-1"
                 />
+                {errors.colorHex && (
+                  <p id="colorHex-error" role="alert" className="mt-1 text-xs text-terracotta">
+                    {errors.colorHex.message}
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -258,11 +300,17 @@ export function AddMaterialPage() {
             <textarea
               id="shortDescription"
               rows={2}
+              aria-invalid={Boolean(errors.shortDescription)}
+              aria-describedby={errors.shortDescription ? 'shortDescription-error' : undefined}
               {...register('shortDescription')}
-              className={inputClass}
+              className={getInputClass(Boolean(errors.shortDescription))}
             />
             {errors.shortDescription && (
-              <p role="alert" className="mt-1 text-xs text-terracotta">
+              <p
+                id="shortDescription-error"
+                role="alert"
+                className="mt-1 text-xs text-terracotta"
+              >
                 {errors.shortDescription.message}
               </p>
             )}
@@ -276,11 +324,17 @@ export function AddMaterialPage() {
               id="applicationsText"
               type="text"
               placeholder="Фасади, арки, тримальні стіни"
+              aria-invalid={Boolean(errors.applicationsText)}
+              aria-describedby={errors.applicationsText ? 'applicationsText-error' : undefined}
               {...register('applicationsText')}
-              className={inputClass}
+              className={getInputClass(Boolean(errors.applicationsText))}
             />
             {errors.applicationsText && (
-              <p role="alert" className="mt-1 text-xs text-terracotta">
+              <p
+                id="applicationsText-error"
+                role="alert"
+                className="mt-1 text-xs text-terracotta"
+              >
                 {errors.applicationsText.message}
               </p>
             )}
@@ -301,11 +355,17 @@ export function AddMaterialPage() {
                 id="componentName"
                 type="text"
                 placeholder="Вапняк / Глина"
+                aria-invalid={Boolean(errors.componentName)}
+                aria-describedby={errors.componentName ? 'componentName-error' : undefined}
                 {...register('componentName')}
-                className={inputClass}
+                className={getInputClass(Boolean(errors.componentName))}
               />
               {errors.componentName && (
-                <p role="alert" className="mt-1 text-xs text-terracotta">
+                <p
+                  id="componentName-error"
+                  role="alert"
+                  className="mt-1 text-xs text-terracotta"
+                >
                   {errors.componentName.message}
                 </p>
               )}
@@ -320,7 +380,7 @@ export function AddMaterialPage() {
                 type="text"
                 placeholder="CaCO₃"
                 {...register('componentFormula')}
-                className={inputClass}
+                className={getInputClass(false)}
               />
             </div>
 
@@ -333,11 +393,17 @@ export function AddMaterialPage() {
                 type="number"
                 min={1}
                 max={100}
+                aria-invalid={Boolean(errors.componentPercent)}
+                aria-describedby={errors.componentPercent ? 'componentPercent-error' : undefined}
                 {...register('componentPercent', { valueAsNumber: true })}
-                className={inputClass}
+                className={getInputClass(Boolean(errors.componentPercent))}
               />
               {errors.componentPercent && (
-                <p role="alert" className="mt-1 text-xs text-terracotta">
+                <p
+                  id="componentPercent-error"
+                  role="alert"
+                  className="mt-1 text-xs text-terracotta"
+                >
                   {errors.componentPercent.message}
                 </p>
               )}
@@ -352,11 +418,17 @@ export function AddMaterialPage() {
               id="componentRole"
               type="text"
               placeholder="Забезпечує міцність і стійкість до вологи"
+              aria-invalid={Boolean(errors.componentRole)}
+              aria-describedby={errors.componentRole ? 'componentRole-error' : undefined}
               {...register('componentRole')}
-              className={inputClass}
+              className={getInputClass(Boolean(errors.componentRole))}
             />
             {errors.componentRole && (
-              <p role="alert" className="mt-1 text-xs text-terracotta">
+              <p
+                id="componentRole-error"
+                role="alert"
+                className="mt-1 text-xs text-terracotta"
+              >
                 {errors.componentRole.message}
               </p>
             )}
@@ -373,9 +445,16 @@ export function AddMaterialPage() {
               <label htmlFor="subtypeName" className="block text-xs font-medium text-ink">
                 Назва різновиду *
               </label>
-              <input id="subtypeName" type="text" {...register('subtypeName')} className={inputClass} />
+              <input
+                id="subtypeName"
+                type="text"
+                aria-invalid={Boolean(errors.subtypeName)}
+                aria-describedby={errors.subtypeName ? 'subtypeName-error' : undefined}
+                {...register('subtypeName')}
+                className={getInputClass(Boolean(errors.subtypeName))}
+              />
               {errors.subtypeName && (
-                <p role="alert" className="mt-1 text-xs text-terracotta">
+                <p id="subtypeName-error" role="alert" className="mt-1 text-xs text-terracotta">
                   {errors.subtypeName.message}
                 </p>
               )}
@@ -385,9 +464,16 @@ export function AddMaterialPage() {
               <label htmlFor="subtypeUsage" className="block text-xs font-medium text-ink">
                 Застосування різновиду *
               </label>
-              <input id="subtypeUsage" type="text" {...register('subtypeUsage')} className={inputClass} />
+              <input
+                id="subtypeUsage"
+                type="text"
+                aria-invalid={Boolean(errors.subtypeUsage)}
+                aria-describedby={errors.subtypeUsage ? 'subtypeUsage-error' : undefined}
+                {...register('subtypeUsage')}
+                className={getInputClass(Boolean(errors.subtypeUsage))}
+              />
               {errors.subtypeUsage && (
-                <p role="alert" className="mt-1 text-xs text-terracotta">
+                <p id="subtypeUsage-error" role="alert" className="mt-1 text-xs text-terracotta">
                   {errors.subtypeUsage.message}
                 </p>
               )}
@@ -397,9 +483,16 @@ export function AddMaterialPage() {
               <label htmlFor="strength" className="block text-xs font-medium text-ink">
                 Міцність *
               </label>
-              <input id="strength" type="text" {...register('strength')} className={inputClass} />
+              <input
+                id="strength"
+                type="text"
+                aria-invalid={Boolean(errors.strength)}
+                aria-describedby={errors.strength ? 'strength-error' : undefined}
+                {...register('strength')}
+                className={getInputClass(Boolean(errors.strength))}
+              />
               {errors.strength && (
-                <p role="alert" className="mt-1 text-xs text-terracotta">
+                <p id="strength-error" role="alert" className="mt-1 text-xs text-terracotta">
                   {errors.strength.message}
                 </p>
               )}
@@ -412,11 +505,17 @@ export function AddMaterialPage() {
               <input
                 id="frostResistance"
                 type="text"
+                aria-invalid={Boolean(errors.frostResistance)}
+                aria-describedby={errors.frostResistance ? 'frostResistance-error' : undefined}
                 {...register('frostResistance')}
-                className={inputClass}
+                className={getInputClass(Boolean(errors.frostResistance))}
               />
               {errors.frostResistance && (
-                <p role="alert" className="mt-1 text-xs text-terracotta">
+                <p
+                  id="frostResistance-error"
+                  role="alert"
+                  className="mt-1 text-xs text-terracotta"
+                >
                   {errors.frostResistance.message}
                 </p>
               )}
@@ -428,9 +527,20 @@ export function AddMaterialPage() {
               <label htmlFor="buildingTitle" className="block text-xs font-medium text-ink">
                 Назва будівлі *
               </label>
-              <input id="buildingTitle" type="text" {...register('buildingTitle')} className={inputClass} />
+              <input
+                id="buildingTitle"
+                type="text"
+                aria-invalid={Boolean(errors.buildingTitle)}
+                aria-describedby={errors.buildingTitle ? 'buildingTitle-error' : undefined}
+                {...register('buildingTitle')}
+                className={getInputClass(Boolean(errors.buildingTitle))}
+              />
               {errors.buildingTitle && (
-                <p role="alert" className="mt-1 text-xs text-terracotta">
+                <p
+                  id="buildingTitle-error"
+                  role="alert"
+                  className="mt-1 text-xs text-terracotta"
+                >
                   {errors.buildingTitle.message}
                 </p>
               )}
@@ -444,11 +554,17 @@ export function AddMaterialPage() {
                 id="buildingLocation"
                 type="text"
                 placeholder="Київ, Україна"
+                aria-invalid={Boolean(errors.buildingLocation)}
+                aria-describedby={errors.buildingLocation ? 'buildingLocation-error' : undefined}
                 {...register('buildingLocation')}
-                className={inputClass}
+                className={getInputClass(Boolean(errors.buildingLocation))}
               />
               {errors.buildingLocation && (
-                <p role="alert" className="mt-1 text-xs text-terracotta">
+                <p
+                  id="buildingLocation-error"
+                  role="alert"
+                  className="mt-1 text-xs text-terracotta"
+                >
                   {errors.buildingLocation.message}
                 </p>
               )}
@@ -458,9 +574,16 @@ export function AddMaterialPage() {
               <label htmlFor="buildingYear" className="block text-xs font-medium text-ink">
                 Рік / століття *
               </label>
-              <input id="buildingYear" type="text" {...register('buildingYear')} className={inputClass} />
+              <input
+                id="buildingYear"
+                type="text"
+                aria-invalid={Boolean(errors.buildingYear)}
+                aria-describedby={errors.buildingYear ? 'buildingYear-error' : undefined}
+                {...register('buildingYear')}
+                className={getInputClass(Boolean(errors.buildingYear))}
+              />
               {errors.buildingYear && (
-                <p role="alert" className="mt-1 text-xs text-terracotta">
+                <p id="buildingYear-error" role="alert" className="mt-1 text-xs text-terracotta">
                   {errors.buildingYear.message}
                 </p>
               )}
@@ -475,11 +598,17 @@ export function AddMaterialPage() {
               id="buildingImageUrl"
               type="url"
               placeholder="https://..."
+              aria-invalid={Boolean(errors.buildingImageUrl)}
+              aria-describedby={errors.buildingImageUrl ? 'buildingImageUrl-error' : undefined}
               {...register('buildingImageUrl')}
-              className={inputClass}
+              className={getInputClass(Boolean(errors.buildingImageUrl))}
             />
             {errors.buildingImageUrl && (
-              <p role="alert" className="mt-1 text-xs text-terracotta">
+              <p
+                id="buildingImageUrl-error"
+                role="alert"
+                className="mt-1 text-xs text-terracotta"
+              >
                 {errors.buildingImageUrl.message}
               </p>
             )}
@@ -492,11 +621,13 @@ export function AddMaterialPage() {
             <textarea
               id="buildingFact"
               rows={2}
+              aria-invalid={Boolean(errors.buildingFact)}
+              aria-describedby={errors.buildingFact ? 'buildingFact-error' : undefined}
               {...register('buildingFact')}
-              className={inputClass}
+              className={getInputClass(Boolean(errors.buildingFact))}
             />
             {errors.buildingFact && (
-              <p role="alert" className="mt-1 text-xs text-terracotta">
+              <p id="buildingFact-error" role="alert" className="mt-1 text-xs text-terracotta">
                 {errors.buildingFact.message}
               </p>
             )}
